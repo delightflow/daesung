@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>대성기계 | 산업용 롤러 제작 전문 기업</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Roboto+Condensed:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #0f2d4b;
+        --primary-2: #183f65;
+        --accent: #1877d6;
+        --line: #d8e0e8;
+        --text: #102335;
+        --muted: #4c6175;
+        --bg: #f4f7fb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Noto Sans KR", sans-serif;
+        color: var(--text);
+        background: var(--bg);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .topbar {
+        background: #0b1f34;
+        color: #dce8f4;
+        font-size: 13px;
+      }
+
+      .inner {
+        width: min(1200px, 100% - 36px);
+        margin: 0 auto;
+      }
+
+      .topbar .inner {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 9px 0;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(6px);
+      }
+
+      .nav-wrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 72px;
+      }
+
+      .brand {
+        font-family: "Roboto Condensed", sans-serif;
+        font-size: 31px;
+        letter-spacing: 0.01em;
+        color: var(--primary);
+      }
+
+      nav {
+        display: flex;
+        gap: 20px;
+        font-size: 15px;
+        color: #2a3c50;
+        font-weight: 600;
+      }
+
+      .hero {
+        background: linear-gradient(120deg, #0f2d4b 0%, #204d79 60%, #2e689b 100%);
+        color: #fff;
+      }
+
+      .hero .inner {
+        padding: 72px 0 78px;
+      }
+
+      .hero .kicker {
+        display: inline-block;
+        padding: 7px 11px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        font-size: 12px;
+      }
+
+      h1 {
+        margin: 14px 0 12px;
+        font-size: clamp(34px, 4.8vw, 58px);
+        line-height: 1.08;
+      }
+
+      .hero p {
+        margin: 0;
+        max-width: 780px;
+        color: #dbe7f3;
+        line-height: 1.7;
+      }
+
+      .hero-actions {
+        margin-top: 20px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 11px 18px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        font-weight: 700;
+        font-size: 14px;
+      }
+
+      .btn.primary {
+        background: #fff;
+        color: #123454;
+        border-color: #fff;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .section-head {
+        margin-bottom: 22px;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-size: 32px;
+        color: #122f4c;
+      }
+
+      .section-head p {
+        margin: 10px 0 0;
+        color: var(--muted);
+      }
+
+      .panel {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 28px;
+      }
+
+      .intro-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 18px;
+      }
+
+      .greeting {
+        line-height: 1.84;
+        color: #2b3f54;
+      }
+
+      .ceo-sign {
+        margin-top: 16px;
+        font-weight: 700;
+        color: var(--primary);
+      }
+
+      .profile-img {
+        width: 100%;
+        height: 320px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+      }
+
+      .overview {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+      }
+
+      .overview th,
+      .overview td {
+        border-bottom: 1px solid #e3eaf1;
+        padding: 13px 10px;
+        text-align: left;
+        font-size: 15px;
+      }
+
+      .overview th {
+        width: 180px;
+        color: #203a55;
+        background: #f7fbff;
+      }
+
+      .biz-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .biz-card {
+        border: 1px solid var(--line);
+        background: #fff;
+        border-radius: 12px;
+        padding: 20px;
+      }
+
+      .biz-card h3 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        color: #16395d;
+      }
+
+      .biz-card p {
+        margin: 0;
+        color: #456077;
+        line-height: 1.66;
+        font-size: 14px;
+      }
+
+      .point-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .point {
+        background: #f4f9ff;
+        border: 1px solid #d7e7fa;
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: 14px;
+        color: #224561;
+        font-weight: 600;
+      }
+
+      .clients {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .client {
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: #fff;
+        padding: 8px 15px;
+        font-weight: 700;
+        font-size: 14px;
+      }
+
+      .gallery {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      .gallery img {
+        width: 100%;
+        height: 170px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 1px solid #d3dde7;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 18px;
+      }
+
+      .contact-info {
+        line-height: 1.9;
+        color: #2f4a63;
+      }
+
+      .contact-info strong {
+        color: #0f2f4f;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        border: 1px solid #c8d4e0;
+        border-radius: 9px;
+        padding: 12px;
+        font: inherit;
+      }
+
+      textarea {
+        min-height: 145px;
+        resize: vertical;
+      }
+
+      .full {
+        grid-column: 1 / -1;
+      }
+
+      .agree {
+        margin-top: 9px;
+        color: #4d6073;
+        font-size: 13px;
+      }
+
+      .submit {
+        margin-top: 12px;
+        border: 0;
+        border-radius: 9px;
+        background: linear-gradient(120deg, #0f5fb6 0%, #1980ea 100%);
+        color: #fff;
+        font-weight: 800;
+        padding: 13px 16px;
+        cursor: pointer;
+      }
+
+      footer {
+        background: #0d1f31;
+        color: #d2deea;
+        padding: 24px 0 34px;
+        margin-top: 20px;
+      }
+
+      footer .company {
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      footer .desc {
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      @media (max-width: 1060px) {
+        nav {
+          display: none;
+        }
+
+        .intro-grid,
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .biz-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .gallery {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 700px) {
+        .inner {
+          width: min(1200px, 100% - 22px);
+        }
+
+        section {
+          padding: 44px 0;
+        }
+
+        .hero .inner {
+          padding: 58px 0;
+        }
+
+        .section-head h2 {
+          font-size: 26px;
+        }
+
+        .biz-grid,
+        .point-list,
+        .form-grid,
+        .gallery {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="inner">
+        <span>대표번호 010-3785-8936</span>
+        <span>이메일 hja525@naver.com</span>
+        <span>주소 경기도 시흥시 정왕동 1277-14 길산에스에스티지식산업센터 1층 143호</span>
+      </div>
+    </div>
+
+    <header>
+      <div class="inner nav-wrap">
+        <a class="brand" href="#top">대성기계</a>
+        <nav>
+          <a href="#greeting">인사말</a>
+          <a href="#company">회사소개</a>
+          <a href="#business">사업영역</a>
+          <a href="#gallery">갤러리</a>
+          <a href="#contact">온라인 문의</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="inner">
+          <span class="kicker">CONVEYOR ROLLER MANUFACTURING</span>
+          <h1>산업용 롤러 제작 전문 기업, 대성기계</h1>
+          <p>
+            스테인리스 롤러, 알루미늄 롤러, 대형 컨베이어 롤러를 중심으로
+            석유화학 및 인조대리석 라인에 적합한 맞춤형 제품을 제작합니다.
+            축적된 가공 경험과 현장 대응력으로 품질, 납기, 유지보수의 균형을 제공합니다.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#contact">견적 문의하기</a>
+            <a class="btn" href="#company">회사 소개 보기</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="greeting">
+        <div class="inner">
+          <div class="section-head">
+            <h2>인사말</h2>
+            <p>고객의 공정 안정성과 생산 효율을 함께 고민하는 파트너가 되겠습니다.</p>
+          </div>
+          <div class="intro-grid">
+            <article class="panel greeting">
+              대성기계 홈페이지를 방문해주셔서 감사합니다.<br />
+              저희는 산업용 롤러 제작 분야에서 현장 중심의 기술과 책임 있는 납품을 핵심 가치로 삼고 있습니다.<br /><br />
+              롤러는 자동화 라인의 신뢰성과 직결되는 핵심 부품인 만큼, 소재 선택부터 가공 정밀도,
+              후공정 품질관리까지 전 단계에서 기준을 엄격히 적용하고 있습니다.<br /><br />
+              앞으로도 고객사의 생산성과 공정 안정성에 실질적인 도움이 되는 제품을 공급하며,
+              신뢰받는 제조 파트너로 성장해 나가겠습니다.
+              <div class="ceo-sign">대성기계 대표 김현자</div>
+            </article>
+            <article class="panel">
+              <img class="profile-img" src="assets/images/image_84.jpg" alt="대성기계 현장 이미지" />
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="company" style="padding-top: 0">
+        <div class="inner">
+          <div class="section-head">
+            <h2>회사 소개</h2>
+            <p>기업 기본 정보와 주요 역량을 안내드립니다.</p>
+          </div>
+          <div class="panel">
+            <table class="overview">
+              <tr>
+                <th>상호</th>
+                <td>대성기계</td>
+              </tr>
+              <tr>
+                <th>대표자</th>
+                <td>김현자</td>
+              </tr>
+              <tr>
+                <th>현장 총괄</th>
+                <td>전진환</td>
+              </tr>
+              <tr>
+                <th>주요 사업</th>
+                <td>스테인리스/알루미늄/대형 컨베이어 롤러 제작, 공정 맞춤형 롤러 가공</td>
+              </tr>
+              <tr>
+                <th>주소</th>
+                <td>경기도 시흥시 정왕동 1277-14 길산에스에스티지식산업센터 1층 143호</td>
+              </tr>
+              <tr>
+                <th>대표 연락처</th>
+                <td>010-3785-8936</td>
+              </tr>
+              <tr>
+                <th>이메일</th>
+                <td>hja525@naver.com</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="business" style="padding-top: 0">
+        <div class="inner">
+          <div class="section-head">
+            <h2>사업 영역</h2>
+            <p>공정 환경에 맞춘 맞춤 설계 및 제작을 수행합니다.</p>
+          </div>
+          <div class="biz-grid">
+            <article class="biz-card">
+              <h3>스테인리스 롤러</h3>
+              <p>내식성과 내구성이 요구되는 석유화학 및 습식 공정에 적합한 롤러 제작.</p>
+            </article>
+            <article class="biz-card">
+              <h3>알루미늄 롤러</h3>
+              <p>경량화와 정밀도를 동시에 요구하는 라인에 적용 가능한 가공 솔루션.</p>
+            </article>
+            <article class="biz-card">
+              <h3>대형 컨베이어 롤러</h3>
+              <p>하중 조건과 라인 속도에 맞춘 주문 제작으로 장기 운용 안정성 확보.</p>
+            </article>
+          </div>
+
+          <div class="panel" style="margin-top: 16px">
+            <div class="point-list">
+              <div class="point">석유화학 관련 라인 롤러 대응</div>
+              <div class="point">인조대리석 관련 라인 롤러 대응</div>
+              <div class="point">소재/치수/하중 기준 맞춤 가공</div>
+              <div class="point">납기 중심 제작 및 사후 대응</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top: 0">
+        <div class="inner">
+          <div class="section-head">
+            <h2>대표 프로젝트/거래처</h2>
+            <p>실제 산업 현장 납품 기준의 제작 경험을 보유하고 있습니다.</p>
+          </div>
+          <div class="panel">
+            <div class="clients">
+              <span class="client">한국 샌드빅</span>
+              <span class="client">남동화학</span>
+              <span class="client">신원화학</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" style="padding-top: 0">
+        <div class="inner">
+          <div class="section-head">
+            <h2>갤러리</h2>
+            <p>현장 설비 및 작업 사진입니다.</p>
+          </div>
+          <div class="panel">
+            <div class="gallery">
+              <img src="assets/images/image_84.jpg" alt="작업 사진 84" />
+              <img src="assets/images/image_85.jpg" alt="작업 사진 85" />
+              <img src="assets/images/image_86.jpg" alt="작업 사진 86" />
+              <img src="assets/images/image_87.jpg" alt="작업 사진 87" />
+              <img src="assets/images/image_88.jpg" alt="작업 사진 88" />
+              <img src="assets/images/image_89.jpg" alt="작업 사진 89" />
+              <img src="assets/images/image_90.jpg" alt="작업 사진 90" />
+              <img src="assets/images/image_91.jpg" alt="작업 사진 91" />
+              <img src="assets/images/image_92.jpg" alt="작업 사진 92" />
+              <img src="assets/images/image_93.jpg" alt="작업 사진 93" />
+              <img src="assets/images/image_94.jpg" alt="작업 사진 94" />
+              <img src="assets/images/image_95.jpg" alt="작업 사진 95" />
+              <img src="assets/images/image_96.jpg" alt="작업 사진 96" />
+              <img src="assets/images/image_97.jpg" alt="작업 사진 97" />
+              <img src="assets/images/image_98.jpg" alt="작업 사진 98" />
+              <img src="assets/images/image_99.jpg" alt="작업 사진 99" />
+              <img src="assets/images/image_100.jpg" alt="작업 사진 100" />
+              <img src="assets/images/image_101.jpg" alt="작업 사진 101" />
+              <img src="assets/images/image_102.jpg" alt="작업 사진 102" />
+              <img src="assets/images/image_103.jpg" alt="작업 사진 103" />
+              <img src="assets/images/image_104.jpg" alt="작업 사진 104" />
+              <img src="assets/images/image_105.jpg" alt="작업 사진 105" />
+              <img src="assets/images/image_106.jpg" alt="작업 사진 106" />
+              <img src="assets/images/image_107.jpg" alt="작업 사진 107" />
+              <img src="assets/images/image_108.jpg" alt="작업 사진 108" />
+              <img src="assets/images/image_109.jpg" alt="작업 사진 109" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" style="padding-top: 0">
+        <div class="inner">
+          <div class="section-head">
+            <h2>온라인 문의</h2>
+            <p>문의 접수 후 확인 즉시 연락드리겠습니다.</p>
+          </div>
+          <div class="contact-grid">
+            <article class="panel contact-info">
+              <strong>대성기계</strong><br />
+              경기도 시흥시 정왕동 1277-14<br />
+              길산에스에스티지식산업센터 1층 143호<br /><br />
+              <strong>대표번호</strong> 010-3785-8936<br />
+              <strong>이메일</strong> hja525@naver.com<br /><br />
+              도면 또는 간단한 스케치 이미지를 함께 보내주시면 보다 빠른 견적 안내가 가능합니다.
+            </article>
+
+            <article class="panel">
+              <form action="https://formsubmit.co/hja525@naver.com" method="POST">
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="hidden" name="_subject" value="[대성기계] 홈페이지 문의 접수" />
+                <div class="form-grid">
+                  <input required name="name" placeholder="이름(필수)" />
+                  <input required name="phone" placeholder="연락처(필수)" />
+                  <input name="company" placeholder="회사명" />
+                  <select name="category">
+                    <option value="롤러 제작">롤러 제작</option>
+                    <option value="수리/교체">수리/교체</option>
+                    <option value="견적 문의">견적 문의</option>
+                    <option value="기타">기타</option>
+                  </select>
+                  <textarea class="full" required name="message" placeholder="문의 내용(필수)"></textarea>
+                </div>
+                <label class="agree"><input required type="checkbox" /> 개인정보 수집 및 문의 회신에 동의합니다.</label>
+                <br />
+                <button class="submit" type="submit">문의 접수하기</button>
+              </form>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="inner">
+        <div class="company">대성기계</div>
+        <div class="desc">
+          대표 김현자 | 현장총괄 전진환 | 대표번호 010-3785-8936 | 이메일 hja525@naver.com<br />
+          경기도 시흥시 정왕동 1277-14 길산에스에스티지식산업센터 1층 143호
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
